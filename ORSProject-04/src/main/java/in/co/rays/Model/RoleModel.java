@@ -5,12 +5,17 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.mysql.cj.x.protobuf.MysqlxDatatypes.Array;
 
 import in.co.rays.BaseBean.RoleBean;
+import in.co.rays.exception.ApplicationException;
 import in.co.rays.util.JDBCDataSource;
 
 //next pk method**
-
+// return type integer
 public class RoleModel {
 	public Integer nextPk() throws Exception {
 
@@ -57,15 +62,15 @@ public class RoleModel {
 		return pk;
 	}
 ///*Update method**
-	
+
 	public void update(RoleBean bean) throws Exception {
-		
+
 		Connection conn = null;
-		
+
 		conn = JDBCDataSource.getConnection();
-		
+
 		conn.setAutoCommit(false);
-		
+
 		PreparedStatement pstmt = conn.prepareStatement(
 				"update st_role set name = ?, description = ?, created_by = ?, modified_by = ?, created_datetime = ?, modified_datetime = ? where id = ?");
 		pstmt.setString(1, bean.getName());
@@ -75,23 +80,86 @@ public class RoleModel {
 		pstmt.setTimestamp(5, bean.getCreatedDatetime());
 		pstmt.setTimestamp(6, bean.getModifiedDatetime());
 		pstmt.setLong(7, bean.getId());
-	int i =	pstmt.executeUpdate();
+		int i = pstmt.executeUpdate();
 		System.out.println(i + "Query ok, the rows affeced");
 		conn.commit();
 		pstmt.close();
-		 
+
 	}
-	 public void delete(RoleBean bean) throws Exception {
-		 
-		 Connection conn = null;
+
+	public void delete(RoleBean bean) throws Exception {
+
+		Connection conn = null;
 		conn = JDBCDataSource.getConnection();
 		conn.setAutoCommit(false);
-		
+
 		PreparedStatement pstmt = conn.prepareStatement("delete from st_role where id = ?");
 		pstmt.setLong(1, bean.getId());
 		pstmt.executeUpdate();
 		conn.commit();
-		 pstmt.close();
-	 }
+		pstmt.close();
+	}
+
+//	 findByPk method**
+	public static RoleBean findByPK(long pk) throws Exception {
+
+		RoleBean bean = null;
+		Connection conn = null;
+
+		StringBuffer sql = new StringBuffer("select * from st_role where id = ?");
+		conn = JDBCDataSource.getConnection();
+		PreparedStatement pstmt = conn.prepareStatement(sql.toString());
+		pstmt.setLong(1, pk);
+		ResultSet rs = pstmt.executeQuery();
+
+		while (rs.next()) {
+			bean = new RoleBean();
+			bean.setId(rs.getLong(1));
+			bean.setName(rs.getString(2));
+			bean.setDescription(rs.getString(3));
+			bean.setCreatedBy(rs.getString(4));
+			bean.setModifiedBy(rs.getString(5));
+			bean.setCreatedDatetime(rs.getTimestamp(6));
+			bean.setModifiedDatetime(rs.getTimestamp(7));
+		}
+		rs.close();
+		pstmt.close();
+		JDBCDataSource.closeConnection(conn);
+		return bean;
+	}
+
+//	search method*
+	public List<RoleBean> search(RoleBean bean) throws ApplicationException {
+		StringBuffer sql = new StringBuffer("select * from st_role where 1=1");
+		
+		Connection conn = null;
+		
+		ArrayList<RoleBean> list = new ArrayList<RoleBean>();
+
+	 
+	try {
+		conn =	JDBCDataSource.getConnection();
+		PreparedStatement pstmt = conn.prepareStatement("");
+		ResultSet rs = pstmt.executeQuery();
+		while(rs.next()) {
+			bean = new RoleBean();
+			bean.setId(rs.getLong(1));
+			bean.setName(rs.getString(2));
+			bean.setDescription(rs.getString(3));
+			bean.setCreatedBy(rs.getString(4));
+			bean.setModifiedBy(rs.getString(5));
+			bean.setCreatedDatetime(rs.getTimestamp(6));
+			bean.setModifiedDatetime(rs.getTimestamp(7));			
+			list.add(bean);	
+		}
+		rs.close();
+		pstmt.close();
+	} catch (SQLException e) {
+		throw new ApplicationException("Execption : Execption in search Role");	 
+	}finally {
+		JDBCDataSource.closeConnection(conn);
+	}
+	return list;
+	}
 
 }
