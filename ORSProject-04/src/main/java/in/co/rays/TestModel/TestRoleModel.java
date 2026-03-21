@@ -1,21 +1,14 @@
 package in.co.rays.TestModel;
 
-import java.beans.beancontext.BeanContext;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.management.modelmbean.ModelMBean;
-
 import in.co.rays.BaseBean.RoleBean;
 import in.co.rays.Model.RoleModel;
 import in.co.rays.exception.ApplicationException;
-import in.co.rays.util.JDBCDataSource;
 
 public class TestRoleModel {
 
@@ -27,6 +20,7 @@ public class TestRoleModel {
 //		 TestUpdate();
 //		testDelete();
 //		findByPk();
+		// findByName();
 		testsearch();
 
 	}
@@ -86,28 +80,43 @@ public class TestRoleModel {
 		System.out.println(bean.getDescription());
 	}
 
+//	============findByName==========
+
+	public static void findByName() {
+
+		RoleBean bean = new RoleBean();
+
+		RoleModel model = new RoleModel();
+		try {
+			bean = model.findByName("student");
+			System.out.println(bean.getId());
+		} catch (ApplicationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
 	public static void testsearch() {
 
 		try {
 			RoleBean bean = new RoleBean();
 			List list = new ArrayList();
-			bean.setName("student");
-			bean.setDescription("student");
+			//bean.setName("student");
+			//bean.setDescription("student");
 
-			list = model.search(bean);
+			list = model.search(bean, 1, 2);
 			if (list.size() < 0) {
 				System.out.println("test search failed");
 			}
-			Iterator it = list.iterator();
+			Iterator<RoleBean> it = list.iterator();
 			while (it.hasNext()) {
-
+				bean = it.next();
 				System.out.println(bean.getId());
 				System.out.println(bean.getDescription());
 				System.out.println(bean.getCreatedBy());
 				System.out.println(bean.getModifiedBy());
 				System.out.println(bean.getCreatedDatetime());
 				System.out.println(bean.getModifiedDatetime());
-
 			}
 
 		} catch (ApplicationException e) {

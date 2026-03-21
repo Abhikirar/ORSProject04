@@ -8,7 +8,17 @@ import java.util.ResourceBundle;
 
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 
+// 1 pehle class ko final banate hai kyu ki usko koi class inherit naa kr sake
+
+// 2 make constructor private  so that no class create object from outside  
+
+// 3 make self type static variable kyunki static variable have single copy in their lifetime
+
+// 4 make getinstance() method that will return the object of same class
+
 public final class JDBCDataSource {
+	
+	
 
 	private static JDBCDataSource jds = null;
 
@@ -30,6 +40,8 @@ public final class JDBCDataSource {
 			e.printStackTrace();
 		}
 	}
+	
+ 
 
 	public static JDBCDataSource getInstance() {
 		if (jds == null) {
@@ -41,7 +53,7 @@ public final class JDBCDataSource {
 	public static Connection getConnection() {
 		try {
 			return getInstance().cpds.getConnection();
-		} catch (SQLException e) {
+		} catch (Exception e) {
 			return null;
 		}
 	}

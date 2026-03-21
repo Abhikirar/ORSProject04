@@ -62,5 +62,14 @@ public class StudentBean extends BaseBean{
 	}
 	
 	
+	
+	public String getKey() {
+		return id + "";
+	}
+
+	public String getValue() {
+		return collegeName ;
+	}
+	
 
 }
