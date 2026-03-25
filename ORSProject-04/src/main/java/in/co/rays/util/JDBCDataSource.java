@@ -20,7 +20,7 @@ public final class JDBCDataSource {
 	
 	
 
-	private static JDBCDataSource jds = null;
+	private static JDBCDataSource jds = null;  
 
 	private ComboPooledDataSource cpds = null;
 
