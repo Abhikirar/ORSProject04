@@ -2,6 +2,7 @@ package in.co.rays.controller;
 
 public interface ORSView {
 
+	// lus copling provide karta hai
 	public String APP_CONTEXT = "/ORSProject-04";
 
 	public String PAGE_FOLDER = "/jsp";

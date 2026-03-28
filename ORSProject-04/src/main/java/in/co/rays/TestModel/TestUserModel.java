@@ -24,10 +24,37 @@ public class TestUserModel {
 //		testUpdate();
 //		testDelete();
 //		findByPk();
-		testSearch();
+		//testSearch();
+		testauthenticate();
 
 	}
 //	testNextpk method
+
+	private static void testauthenticate() throws ApplicationException {
+		UserModel model = new UserModel();
+		UserBean bean = new UserBean();
+	bean = model.authenticate("kirar54@gmail.com", "Akash@123");
+			System.out.println(bean.getId());
+			System.out.println(bean.getFirstName());
+			System.out.println(bean.getLastName());
+			System.out.println(bean.getLogin());
+			System.out.println(bean.getPassword());
+			System.out.println(bean.getDob());
+			System.out.println(bean.getMobileNo());
+			System.out.println(bean.getRoleId());
+			System.out.println(bean.getGender());
+			System.out.println(bean.getCreatedBy());
+			System.out.println(bean.getModifiedBy());
+			System.out.println(bean.getCreatedDatetime());
+			System.out.println(bean.getModifiedDatetime());
+
+			
+		}
+		
+		
+		
+		
+	
 
 	public static void testnextPk() {
 

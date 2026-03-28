@@ -11,6 +11,7 @@ import in.co.rays.BaseBean.BaseBean;
 import in.co.rays.BaseBean.UserBean;
 import in.co.rays.util.DataUtility;
 import in.co.rays.util.DataValidator;
+import in.co.rays.util.ServletUtility;
 
 public abstract class BaseCtl extends HttpServlet {
 
@@ -80,10 +81,22 @@ public abstract class BaseCtl extends HttpServlet {
 		return dto;
 	}
 
+	// ye every user req pe chalti hai
+	// kyu ki ye servlate ki life cycle methoid hai is liye
+
 	@Override
 	protected void service(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		System.out.println("in baseCtl service method");
+
+		String op = DataUtility.getString(request.getParameter("operation"));
+
+		if (DataValidator.isNotNull(op)) {
+			if (validate(request) == false) {
+				ServletUtility.forward(getView(), request, response);
+				return;
+			}
+		}
 		super.service(request, response);
 	}
 

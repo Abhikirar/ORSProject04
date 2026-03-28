@@ -17,10 +17,8 @@ import com.mchange.v2.c3p0.ComboPooledDataSource;
 // 4 make getinstance() method that will return the object of same class
 
 public final class JDBCDataSource {
-	
-	
 
-	private static JDBCDataSource jds = null;  
+	private static JDBCDataSource jds = null;
 
 	private ComboPooledDataSource cpds = null;
 
@@ -40,8 +38,6 @@ public final class JDBCDataSource {
 			e.printStackTrace();
 		}
 	}
-	
- 
 
 	public static JDBCDataSource getInstance() {
 		if (jds == null) {
@@ -54,6 +50,7 @@ public final class JDBCDataSource {
 		try {
 			return getInstance().cpds.getConnection();
 		} catch (Exception e) {
+			e.printStackTrace();
 			return null;
 		}
 	}

@@ -98,7 +98,7 @@ public class RoleModel {
 	}
 
 //	 findByPk method**
-	public static RoleBean findByPK(long pk) throws Exception {
+	public RoleBean findByPK(long pk) throws Exception {
 
 		RoleBean bean = null;
 		Connection conn = null;
