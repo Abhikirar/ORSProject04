@@ -25,23 +25,22 @@
 	<b>|</b>
 	<a href="#"><b>User List</b></a>
 	<b>|</b>
-	<a href="#"><b>Add Role</b></a>
+	<a href="<%=ORSView.ROLE_CTL%>"><b>Add Role</b></a>
 	<b>|</b>
-	<a href="#"><b>Role List</b></a>
+	<a href="<%=ORSView.ROLE_LIST_CTL%>"><b>Role List</b></a>
 	<b>|</b>
-	<agref-"#"></agref->
-	<b>Logout</b>
-	</a>
+	<a href="<%=ORSView.LOGIN_CTL + "?operation=Logout"%>"><b>Logout</b></a>
+
 	<%
 	} else {
 	%>
 	<h3>Hi, Guest</h3>
-	<a href="<%=ORSView.WELCOME_CTL%>"><b>Welcome</b></a>
-	<a href="<%=ORSView.USER_REGISTRATION_CTL%>"><b>User
-			Registration</b></a>
-	<a href="<%=ORSView.LOGIN_CTL%>"><b>Login</b></a>
+	<a href="<%=ORSView.WELCOME_CTL%>"><b>Welcome</b></a> |
+	<a href="<%=ORSView.LOGIN_CTL%>"><b>Login</b></a> |
+	<a href="<%=ORSView.USER_REGISTRATION_CTL%>">SignUp</a>
 	<%
 	}
 	%>
+	<hr>
 </body>
 </html>

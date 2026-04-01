@@ -16,12 +16,12 @@ public class TestRoleModel {
 
 	public static void main(String[] args) throws Exception {
 		// test nextPk
-//		 Testadd();
-//		 TestUpdate();
+		// Testadd();
+//TestUpdate();
 //		testDelete();
 //		findByPk();
-		// findByName();
-		testsearch();
+		findByName();
+//		testsearch();
 
 	}
 
@@ -33,8 +33,8 @@ public class TestRoleModel {
 	public static void Testadd() throws Exception {
 
 		RoleBean bean = new RoleBean();
-		bean.setName("Student1");
-		bean.setDescription("Student1");
+		bean.setName("Kioski");
+		bean.setDescription("Kioski");
 		bean.setCreatedBy("admin");
 		bean.setModifiedBy("admin");
 		bean.setCreatedDatetime(new Timestamp(new Date().getTime()));
@@ -73,7 +73,7 @@ public class TestRoleModel {
 
 	public static void findByPk() throws Exception {
 
-		RoleBean bean = model.findByPK(2L);
+		RoleBean bean = model.findByPk(2L);
 
 		System.out.println(bean.getId());
 		System.out.println(bean.getName());
@@ -88,7 +88,7 @@ public class TestRoleModel {
 
 		RoleModel model = new RoleModel();
 		try {
-			bean = model.findByName("student");
+			bean = model.findByName("Kioski");
 			System.out.println(bean.getId());
 		} catch (ApplicationException e) {
 			// TODO Auto-generated catch block
@@ -101,8 +101,8 @@ public class TestRoleModel {
 		try {
 			RoleBean bean = new RoleBean();
 			List list = new ArrayList();
-			//bean.setName("student");
-			//bean.setDescription("student");
+			// bean.setName("student");
+			// bean.setDescription("student");
 
 			list = model.search(bean, 1, 2);
 			if (list.size() < 0) {

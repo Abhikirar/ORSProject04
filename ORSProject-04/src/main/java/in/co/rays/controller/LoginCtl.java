@@ -42,7 +42,7 @@ public class LoginCtl extends BaseCtl {
 			request.setAttribute("login", PropertyReader.getValue("error.require", "Login Id"));
 			pass = false;
 		} else if (!DataValidator.isEmail(request.getParameter("login"))) {
-			request.setAttribute("login", PropertyReader.getValue("error.email", "Lohin"));
+			request.setAttribute("login", PropertyReader.getValue("error.email", "Login"));
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("password"))) {
@@ -57,9 +57,9 @@ public class LoginCtl extends BaseCtl {
 		UserBean bean = new UserBean();
 		bean.setLogin(DataUtility.getString(request.getParameter("login")));
 		System.out.println("ffgrtfdtdrdr   " + bean.getLogin());
-		
+
 		bean.setPassword(DataUtility.getString(request.getParameter("password")));
-		
+
 		System.out.println("ffgrtfdtdrdr     " + bean.getPassword());
 		return bean;
 	}
@@ -97,7 +97,7 @@ public class LoginCtl extends BaseCtl {
 
 				if (bean != null) {
 					session.setAttribute("user", bean);
-					RoleBean rolebean = role.findByPK(bean.getRoleId());
+					RoleBean rolebean = role.findByPk(bean.getRoleId());
 					if (rolebean != null) {
 						session.setAttribute("role", rolebean.getName());
 					}
@@ -111,7 +111,7 @@ public class LoginCtl extends BaseCtl {
 				e.printStackTrace();
 				return;
 			} catch (Exception e) {
-				
+
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
